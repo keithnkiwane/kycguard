@@ -1,0 +1,1238 @@
+{
+  "config": {
+    "as_of": "2026-12-01",
+    "face_min": 0.6,
+    "min_age": 18,
+    "name_match_threshold": 0.86,
+    "ocr_min": 0.6,
+    "review_minutes": 12.0,
+    "ring_min_applicants": 4,
+    "token_threshold": 0.8
+  },
+  "config_digest": "8a0b9c866dda",
+  "datasets": {
+    "dev": {
+      "dataset": "dev",
+      "face_threshold_sweep": [
+        {
+          "face_min": 0.55,
+          "false_negatives": 0,
+          "false_positives": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        {
+          "face_min": 0.6,
+          "false_negatives": 0,
+          "false_positives": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        {
+          "face_min": 0.65,
+          "false_negatives": 0,
+          "false_positives": 28,
+          "precision": 0.6667,
+          "recall": 1.0
+        },
+        {
+          "face_min": 0.7,
+          "false_negatives": 0,
+          "false_positives": 80,
+          "precision": 0.4118,
+          "recall": 1.0
+        }
+      ],
+      "n": 2164,
+      "profile": "easy",
+      "screening_comparison": {
+        "exact_name_match": {
+          "decisions": {
+            "accuracy": 0.9325,
+            "analyst_hours_assumed": 34.0,
+            "analyst_queue": 170,
+            "clean_cases": 2042,
+            "clean_flagged_rate": 0.0475,
+            "clean_sent_to_review": 57,
+            "clean_wrongly_rejected": 40,
+            "confusion": {
+              "APPROVE->APPROVE": 1945,
+              "APPROVE->REJECT_RECOMMENDED": 40,
+              "APPROVE->REVIEW": 57,
+              "REJECT_RECOMMENDED->APPROVE": 36,
+              "REJECT_RECOMMENDED->REJECT_RECOMMENDED": 59,
+              "REVIEW->APPROVE": 13,
+              "REVIEW->REVIEW": 14
+            },
+            "n": 2164,
+            "queue_pct_of_applicants": 0.0786,
+            "risky_cases": 122,
+            "unsafe_approval_rate": 0.4016,
+            "unsafe_approvals": 49
+          },
+          "per_check": {
+            "expired_document": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.9273,
+                1.0
+              ],
+              "tp": 49,
+              "true_cases": 49
+            },
+            "pep_match": {
+              "fn": 13,
+              "fp": 59,
+              "precision": 0.1918,
+              "recall": 0.5185,
+              "recall_ci95": [
+                0.3399,
+                0.6926
+              ],
+              "tp": 14,
+              "true_cases": 27
+            },
+            "sanctions_match": {
+              "fn": 11,
+              "fp": 41,
+              "precision": 0.1961,
+              "recall": 0.4762,
+              "recall_ci95": [
+                0.2834,
+                0.6763
+              ],
+              "tp": 10,
+              "true_cases": 21
+            },
+            "underage": {
+              "fn": 26,
+              "fp": 0,
+              "precision": null,
+              "recall": 0.0,
+              "recall_ci95": [
+                0.0,
+                0.1287
+              ],
+              "tp": 0,
+              "true_cases": 26
+            }
+          }
+        },
+        "kycguard": {
+          "decisions": {
+            "accuracy": 1.0,
+            "analyst_hours_assumed": 24.4,
+            "analyst_queue": 122,
+            "clean_cases": 2042,
+            "clean_flagged_rate": 0.0,
+            "clean_sent_to_review": 0,
+            "clean_wrongly_rejected": 0,
+            "confusion": {
+              "APPROVE->APPROVE": 2042,
+              "REJECT_RECOMMENDED->REJECT_RECOMMENDED": 95,
+              "REVIEW->REVIEW": 27
+            },
+            "n": 2164,
+            "queue_pct_of_applicants": 0.0564,
+            "risky_cases": 122,
+            "unsafe_approval_rate": 0.0,
+            "unsafe_approvals": 0
+          },
+          "per_check": {
+            "expired_document": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.9273,
+                1.0
+              ],
+              "tp": 49,
+              "true_cases": 49
+            },
+            "pep_match": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.8754,
+                1.0
+              ],
+              "tp": 27,
+              "true_cases": 27
+            },
+            "sanctions_match": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.8454,
+                1.0
+              ],
+              "tp": 21,
+              "true_cases": 21
+            },
+            "underage": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.8713,
+                1.0
+              ],
+              "tp": 26,
+              "true_cases": 26
+            }
+          }
+        },
+        "name_only_fuzzy": {
+          "decisions": {
+            "accuracy": 0.8683,
+            "analyst_hours_assumed": 81.0,
+            "analyst_queue": 405,
+            "clean_cases": 2042,
+            "clean_flagged_rate": 0.1386,
+            "clean_sent_to_review": 146,
+            "clean_wrongly_rejected": 137,
+            "confusion": {
+              "APPROVE->APPROVE": 1759,
+              "APPROVE->REJECT_RECOMMENDED": 137,
+              "APPROVE->REVIEW": 146,
+              "REJECT_RECOMMENDED->REJECT_RECOMMENDED": 95,
+              "REVIEW->REJECT_RECOMMENDED": 2,
+              "REVIEW->REVIEW": 25
+            },
+            "n": 2164,
+            "queue_pct_of_applicants": 0.1872,
+            "risky_cases": 122,
+            "unsafe_approval_rate": 0.0,
+            "unsafe_approvals": 0
+          },
+          "per_check": {
+            "expired_document": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.9273,
+                1.0
+              ],
+              "tp": 49,
+              "true_cases": 49
+            },
+            "pep_match": {
+              "fn": 0,
+              "fp": 168,
+              "precision": 0.1385,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.8754,
+                1.0
+              ],
+              "tp": 27,
+              "true_cases": 27
+            },
+            "sanctions_match": {
+              "fn": 0,
+              "fp": 141,
+              "precision": 0.1296,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.8454,
+                1.0
+              ],
+              "tp": 21,
+              "true_cases": 21
+            },
+            "underage": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.8713,
+                1.0
+              ],
+              "tp": 26,
+              "true_cases": 26
+            }
+          }
+        }
+      },
+      "seed": 11,
+      "synthetic": true,
+      "systems": {
+        "kycguard": {
+          "decisions": {
+            "accuracy": 1.0,
+            "analyst_hours_assumed": 79.8,
+            "analyst_queue": 399,
+            "clean_cases": 1765,
+            "clean_flagged_rate": 0.0,
+            "clean_sent_to_review": 0,
+            "clean_wrongly_rejected": 0,
+            "confusion": {
+              "APPROVE->APPROVE": 1765,
+              "REJECT_RECOMMENDED->REJECT_RECOMMENDED": 132,
+              "REVIEW->REVIEW": 267
+            },
+            "n": 2164,
+            "queue_pct_of_applicants": 0.1844,
+            "risky_cases": 399,
+            "unsafe_approval_rate": 0.0,
+            "unsafe_approvals": 0
+          },
+          "per_check": {
+            "duplicate_identity": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.9647,
+                1.0
+              ],
+              "tp": 105,
+              "true_cases": 105
+            },
+            "expired_document": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.9273,
+                1.0
+              ],
+              "tp": 49,
+              "true_cases": 49
+            },
+            "face_mismatch": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.9358,
+                1.0
+              ],
+              "tp": 56,
+              "true_cases": 56
+            },
+            "low_quality_document": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.9442,
+                1.0
+              ],
+              "tp": 65,
+              "true_cases": 65
+            },
+            "mrz_invalid": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.9103,
+                1.0
+              ],
+              "tp": 39,
+              "true_cases": 39
+            },
+            "pep_match": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.8754,
+                1.0
+              ],
+              "tp": 27,
+              "true_cases": 27
+            },
+            "sanctions_match": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.8454,
+                1.0
+              ],
+              "tp": 21,
+              "true_cases": 21
+            },
+            "shared_contact_ring": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.8928,
+                1.0
+              ],
+              "tp": 32,
+              "true_cases": 32
+            },
+            "underage": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.8713,
+                1.0
+              ],
+              "tp": 26,
+              "true_cases": 26
+            }
+          }
+        }
+      },
+      "true_issue_counts": {
+        "duplicate_identity": 105,
+        "expired_document": 49,
+        "face_mismatch": 56,
+        "low_quality_document": 65,
+        "mrz_invalid": 39,
+        "pep_match": 27,
+        "sanctions_match": 21,
+        "shared_contact_ring": 32,
+        "underage": 26
+      }
+    },
+    "hard_dev": {
+      "dataset": "hard_dev",
+      "face_threshold_sweep": [
+        {
+          "face_min": 0.55,
+          "false_negatives": 18,
+          "false_positives": 0,
+          "precision": 1.0,
+          "recall": 0.6897
+        },
+        {
+          "face_min": 0.6,
+          "false_negatives": 9,
+          "false_positives": 17,
+          "precision": 0.7424,
+          "recall": 0.8448
+        },
+        {
+          "face_min": 0.65,
+          "false_negatives": 0,
+          "false_positives": 37,
+          "precision": 0.6105,
+          "recall": 1.0
+        },
+        {
+          "face_min": 0.7,
+          "false_negatives": 0,
+          "false_positives": 86,
+          "precision": 0.4028,
+          "recall": 1.0
+        }
+      ],
+      "n": 2175,
+      "profile": "hard",
+      "screening_comparison": {
+        "exact_name_match": {
+          "decisions": {
+            "accuracy": 0.9301,
+            "analyst_hours_assumed": 27.0,
+            "analyst_queue": 135,
+            "clean_cases": 2058,
+            "clean_flagged_rate": 0.0413,
+            "clean_sent_to_review": 52,
+            "clean_wrongly_rejected": 33,
+            "confusion": {
+              "APPROVE->APPROVE": 1973,
+              "APPROVE->REJECT_RECOMMENDED": 33,
+              "APPROVE->REVIEW": 52,
+              "REJECT_RECOMMENDED->APPROVE": 40,
+              "REJECT_RECOMMENDED->REJECT_RECOMMENDED": 46,
+              "REVIEW->APPROVE": 27,
+              "REVIEW->REVIEW": 4
+            },
+            "n": 2175,
+            "queue_pct_of_applicants": 0.0621,
+            "risky_cases": 117,
+            "unsafe_approval_rate": 0.5726,
+            "unsafe_approvals": 67
+          },
+          "per_check": {
+            "expired_document": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.918,
+                1.0
+              ],
+              "tp": 43,
+              "true_cases": 43
+            },
+            "pep_match": {
+              "fn": 28,
+              "fp": 53,
+              "precision": 0.0702,
+              "recall": 0.125,
+              "recall_ci95": [
+                0.0497,
+                0.2807
+              ],
+              "tp": 4,
+              "true_cases": 32
+            },
+            "sanctions_match": {
+              "fn": 11,
+              "fp": 33,
+              "precision": 0.0833,
+              "recall": 0.2143,
+              "recall_ci95": [
+                0.0757,
+                0.4759
+              ],
+              "tp": 3,
+              "true_cases": 14
+            },
+            "underage": {
+              "fn": 30,
+              "fp": 0,
+              "precision": null,
+              "recall": 0.0,
+              "recall_ci95": [
+                0.0,
+                0.1135
+              ],
+              "tp": 0,
+              "true_cases": 30
+            }
+          }
+        },
+        "kycguard": {
+          "decisions": {
+            "accuracy": 0.9982,
+            "analyst_hours_assumed": 22.6,
+            "analyst_queue": 113,
+            "clean_cases": 2058,
+            "clean_flagged_rate": 0.0,
+            "clean_sent_to_review": 0,
+            "clean_wrongly_rejected": 0,
+            "confusion": {
+              "APPROVE->APPROVE": 2058,
+              "REJECT_RECOMMENDED->APPROVE": 1,
+              "REJECT_RECOMMENDED->REJECT_RECOMMENDED": 85,
+              "REVIEW->APPROVE": 3,
+              "REVIEW->REVIEW": 28
+            },
+            "n": 2175,
+            "queue_pct_of_applicants": 0.052,
+            "risky_cases": 117,
+            "unsafe_approval_rate": 0.0342,
+            "unsafe_approvals": 4
+          },
+          "per_check": {
+            "expired_document": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.918,
+                1.0
+              ],
+              "tp": 43,
+              "true_cases": 43
+            },
+            "pep_match": {
+              "fn": 3,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.9062,
+              "recall_ci95": [
+                0.7578,
+                0.9676
+              ],
+              "tp": 29,
+              "true_cases": 32
+            },
+            "sanctions_match": {
+              "fn": 2,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.8571,
+              "recall_ci95": [
+                0.6006,
+                0.9599
+              ],
+              "tp": 12,
+              "true_cases": 14
+            },
+            "underage": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.8865,
+                1.0
+              ],
+              "tp": 30,
+              "true_cases": 30
+            }
+          }
+        },
+        "name_only_fuzzy": {
+          "decisions": {
+            "accuracy": 0.8648,
+            "analyst_hours_assumed": 80.4,
+            "analyst_queue": 402,
+            "clean_cases": 2058,
+            "clean_flagged_rate": 0.1404,
+            "clean_sent_to_review": 163,
+            "clean_wrongly_rejected": 126,
+            "confusion": {
+              "APPROVE->APPROVE": 1769,
+              "APPROVE->REJECT_RECOMMENDED": 126,
+              "APPROVE->REVIEW": 163,
+              "REJECT_RECOMMENDED->APPROVE": 1,
+              "REJECT_RECOMMENDED->REJECT_RECOMMENDED": 85,
+              "REVIEW->APPROVE": 3,
+              "REVIEW->REJECT_RECOMMENDED": 1,
+              "REVIEW->REVIEW": 27
+            },
+            "n": 2175,
+            "queue_pct_of_applicants": 0.1848,
+            "risky_cases": 117,
+            "unsafe_approval_rate": 0.0342,
+            "unsafe_approvals": 4
+          },
+          "per_check": {
+            "expired_document": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.918,
+                1.0
+              ],
+              "tp": 43,
+              "true_cases": 43
+            },
+            "pep_match": {
+              "fn": 3,
+              "fp": 184,
+              "precision": 0.1362,
+              "recall": 0.9062,
+              "recall_ci95": [
+                0.7578,
+                0.9676
+              ],
+              "tp": 29,
+              "true_cases": 32
+            },
+            "sanctions_match": {
+              "fn": 2,
+              "fp": 130,
+              "precision": 0.0845,
+              "recall": 0.8571,
+              "recall_ci95": [
+                0.6006,
+                0.9599
+              ],
+              "tp": 12,
+              "true_cases": 14
+            },
+            "underage": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.8865,
+                1.0
+              ],
+              "tp": 30,
+              "true_cases": 30
+            }
+          }
+        }
+      },
+      "seed": 12,
+      "synthetic": true,
+      "systems": {
+        "kycguard": {
+          "decisions": {
+            "accuracy": 0.9747,
+            "analyst_hours_assumed": 75.0,
+            "analyst_queue": 375,
+            "clean_cases": 1773,
+            "clean_flagged_rate": 0.0079,
+            "clean_sent_to_review": 14,
+            "clean_wrongly_rejected": 0,
+            "confusion": {
+              "APPROVE->APPROVE": 1759,
+              "APPROVE->REVIEW": 14,
+              "REJECT_RECOMMENDED->APPROVE": 1,
+              "REJECT_RECOMMENDED->REJECT_RECOMMENDED": 121,
+              "REVIEW->APPROVE": 40,
+              "REVIEW->REVIEW": 240
+            },
+            "n": 2175,
+            "queue_pct_of_applicants": 0.1724,
+            "risky_cases": 402,
+            "unsafe_approval_rate": 0.102,
+            "unsafe_approvals": 41
+          },
+          "per_check": {
+            "duplicate_identity": {
+              "fn": 2,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.9808,
+              "recall_ci95": [
+                0.9326,
+                0.9947
+              ],
+              "tp": 102,
+              "true_cases": 104
+            },
+            "expired_document": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.918,
+                1.0
+              ],
+              "tp": 43,
+              "true_cases": 43
+            },
+            "face_mismatch": {
+              "fn": 9,
+              "fp": 17,
+              "precision": 0.7424,
+              "recall": 0.8448,
+              "recall_ci95": [
+                0.7307,
+                0.9162
+              ],
+              "tp": 49,
+              "true_cases": 58
+            },
+            "low_quality_document": {
+              "fn": 20,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.7183,
+              "recall_ci95": [
+                0.6046,
+                0.8096
+              ],
+              "tp": 51,
+              "true_cases": 71
+            },
+            "mrz_invalid": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.9036,
+                1.0
+              ],
+              "tp": 36,
+              "true_cases": 36
+            },
+            "pep_match": {
+              "fn": 3,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.9062,
+              "recall_ci95": [
+                0.7578,
+                0.9676
+              ],
+              "tp": 29,
+              "true_cases": 32
+            },
+            "sanctions_match": {
+              "fn": 2,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.8571,
+              "recall_ci95": [
+                0.6006,
+                0.9599
+              ],
+              "tp": 12,
+              "true_cases": 14
+            },
+            "shared_contact_ring": {
+              "fn": 12,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.6757,
+              "recall_ci95": [
+                0.5146,
+                0.8037
+              ],
+              "tp": 25,
+              "true_cases": 37
+            },
+            "underage": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.8865,
+                1.0
+              ],
+              "tp": 30,
+              "true_cases": 30
+            }
+          }
+        }
+      },
+      "true_issue_counts": {
+        "duplicate_identity": 104,
+        "expired_document": 43,
+        "face_mismatch": 58,
+        "low_quality_document": 71,
+        "mrz_invalid": 36,
+        "pep_match": 32,
+        "sanctions_match": 14,
+        "shared_contact_ring": 37,
+        "underage": 30
+      }
+    },
+    "holdout": {
+      "dataset": "holdout",
+      "face_threshold_sweep": [
+        {
+          "face_min": 0.55,
+          "false_negatives": 10,
+          "false_positives": 0,
+          "precision": 1.0,
+          "recall": 0.8
+        },
+        {
+          "face_min": 0.6,
+          "false_negatives": 4,
+          "false_positives": 17,
+          "precision": 0.7302,
+          "recall": 0.92
+        },
+        {
+          "face_min": 0.65,
+          "false_negatives": 0,
+          "false_positives": 57,
+          "precision": 0.4673,
+          "recall": 1.0
+        },
+        {
+          "face_min": 0.7,
+          "false_negatives": 0,
+          "false_positives": 99,
+          "precision": 0.3356,
+          "recall": 1.0
+        }
+      ],
+      "n": 2173,
+      "profile": "hard",
+      "screening_comparison": {
+        "exact_name_match": {
+          "decisions": {
+            "accuracy": 0.9319,
+            "analyst_hours_assumed": 28.4,
+            "analyst_queue": 142,
+            "clean_cases": 2051,
+            "clean_flagged_rate": 0.041,
+            "clean_sent_to_review": 43,
+            "clean_wrongly_rejected": 41,
+            "confusion": {
+              "APPROVE->APPROVE": 1967,
+              "APPROVE->REJECT_RECOMMENDED": 41,
+              "APPROVE->REVIEW": 43,
+              "REJECT_RECOMMENDED->APPROVE": 44,
+              "REJECT_RECOMMENDED->REJECT_RECOMMENDED": 50,
+              "REVIEW->APPROVE": 20,
+              "REVIEW->REVIEW": 8
+            },
+            "n": 2173,
+            "queue_pct_of_applicants": 0.0653,
+            "risky_cases": 122,
+            "unsafe_approval_rate": 0.5246,
+            "unsafe_approvals": 64
+          },
+          "per_check": {
+            "expired_document": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.9244,
+                1.0
+              ],
+              "tp": 47,
+              "true_cases": 47
+            },
+            "pep_match": {
+              "fn": 20,
+              "fp": 46,
+              "precision": 0.1481,
+              "recall": 0.2857,
+              "recall_ci95": [
+                0.1525,
+                0.4706
+              ],
+              "tp": 8,
+              "true_cases": 28
+            },
+            "sanctions_match": {
+              "fn": 15,
+              "fp": 44,
+              "precision": 0.0638,
+              "recall": 0.1667,
+              "recall_ci95": [
+                0.0584,
+                0.3922
+              ],
+              "tp": 3,
+              "true_cases": 18
+            },
+            "underage": {
+              "fn": 31,
+              "fp": 0,
+              "precision": null,
+              "recall": 0.0,
+              "recall_ci95": [
+                0.0,
+                0.1103
+              ],
+              "tp": 0,
+              "true_cases": 31
+            }
+          }
+        },
+        "kycguard": {
+          "decisions": {
+            "accuracy": 0.9986,
+            "analyst_hours_assumed": 23.8,
+            "analyst_queue": 119,
+            "clean_cases": 2051,
+            "clean_flagged_rate": 0.0,
+            "clean_sent_to_review": 0,
+            "clean_wrongly_rejected": 0,
+            "confusion": {
+              "APPROVE->APPROVE": 2051,
+              "REJECT_RECOMMENDED->APPROVE": 1,
+              "REJECT_RECOMMENDED->REJECT_RECOMMENDED": 93,
+              "REVIEW->APPROVE": 2,
+              "REVIEW->REVIEW": 26
+            },
+            "n": 2173,
+            "queue_pct_of_applicants": 0.0548,
+            "risky_cases": 122,
+            "unsafe_approval_rate": 0.0246,
+            "unsafe_approvals": 3
+          },
+          "per_check": {
+            "expired_document": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.9244,
+                1.0
+              ],
+              "tp": 47,
+              "true_cases": 47
+            },
+            "pep_match": {
+              "fn": 2,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.9286,
+              "recall_ci95": [
+                0.7735,
+                0.9802
+              ],
+              "tp": 26,
+              "true_cases": 28
+            },
+            "sanctions_match": {
+              "fn": 1,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.9444,
+              "recall_ci95": [
+                0.7424,
+                0.9901
+              ],
+              "tp": 17,
+              "true_cases": 18
+            },
+            "underage": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.8897,
+                1.0
+              ],
+              "tp": 31,
+              "true_cases": 31
+            }
+          }
+        },
+        "name_only_fuzzy": {
+          "decisions": {
+            "accuracy": 0.8822,
+            "analyst_hours_assumed": 74.0,
+            "analyst_queue": 370,
+            "clean_cases": 2051,
+            "clean_flagged_rate": 0.1224,
+            "clean_sent_to_review": 136,
+            "clean_wrongly_rejected": 115,
+            "confusion": {
+              "APPROVE->APPROVE": 1800,
+              "APPROVE->REJECT_RECOMMENDED": 115,
+              "APPROVE->REVIEW": 136,
+              "REJECT_RECOMMENDED->APPROVE": 1,
+              "REJECT_RECOMMENDED->REJECT_RECOMMENDED": 93,
+              "REVIEW->APPROVE": 2,
+              "REVIEW->REJECT_RECOMMENDED": 2,
+              "REVIEW->REVIEW": 24
+            },
+            "n": 2173,
+            "queue_pct_of_applicants": 0.1703,
+            "risky_cases": 122,
+            "unsafe_approval_rate": 0.0246,
+            "unsafe_approvals": 3
+          },
+          "per_check": {
+            "expired_document": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.9244,
+                1.0
+              ],
+              "tp": 47,
+              "true_cases": 47
+            },
+            "pep_match": {
+              "fn": 2,
+              "fp": 148,
+              "precision": 0.1494,
+              "recall": 0.9286,
+              "recall_ci95": [
+                0.7735,
+                0.9802
+              ],
+              "tp": 26,
+              "true_cases": 28
+            },
+            "sanctions_match": {
+              "fn": 1,
+              "fp": 122,
+              "precision": 0.1223,
+              "recall": 0.9444,
+              "recall_ci95": [
+                0.7424,
+                0.9901
+              ],
+              "tp": 17,
+              "true_cases": 18
+            },
+            "underage": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.8897,
+                1.0
+              ],
+              "tp": 31,
+              "true_cases": 31
+            }
+          }
+        }
+      },
+      "seed": 13,
+      "synthetic": true,
+      "systems": {
+        "kycguard": {
+          "decisions": {
+            "accuracy": 0.977,
+            "analyst_hours_assumed": 73.8,
+            "analyst_queue": 369,
+            "clean_cases": 1784,
+            "clean_flagged_rate": 0.0084,
+            "clean_sent_to_review": 15,
+            "clean_wrongly_rejected": 0,
+            "confusion": {
+              "APPROVE->APPROVE": 1769,
+              "APPROVE->REVIEW": 15,
+              "REJECT_RECOMMENDED->APPROVE": 1,
+              "REJECT_RECOMMENDED->REJECT_RECOMMENDED": 131,
+              "REVIEW->APPROVE": 34,
+              "REVIEW->REVIEW": 223
+            },
+            "n": 2173,
+            "queue_pct_of_applicants": 0.1698,
+            "risky_cases": 389,
+            "unsafe_approval_rate": 0.09,
+            "unsafe_approvals": 35
+          },
+          "per_check": {
+            "duplicate_identity": {
+              "fn": 6,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.9434,
+              "recall_ci95": [
+                0.882,
+                0.9738
+              ],
+              "tp": 100,
+              "true_cases": 106
+            },
+            "expired_document": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.9244,
+                1.0
+              ],
+              "tp": 47,
+              "true_cases": 47
+            },
+            "face_mismatch": {
+              "fn": 4,
+              "fp": 17,
+              "precision": 0.7302,
+              "recall": 0.92,
+              "recall_ci95": [
+                0.8116,
+                0.9685
+              ],
+              "tp": 46,
+              "true_cases": 50
+            },
+            "low_quality_document": {
+              "fn": 18,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.6842,
+              "recall_ci95": [
+                0.5552,
+                0.79
+              ],
+              "tp": 39,
+              "true_cases": 57
+            },
+            "mrz_invalid": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.9103,
+                1.0
+              ],
+              "tp": 39,
+              "true_cases": 39
+            },
+            "pep_match": {
+              "fn": 2,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.9286,
+              "recall_ci95": [
+                0.7735,
+                0.9802
+              ],
+              "tp": 26,
+              "true_cases": 28
+            },
+            "sanctions_match": {
+              "fn": 1,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.9444,
+              "recall_ci95": [
+                0.7424,
+                0.9901
+              ],
+              "tp": 17,
+              "true_cases": 18
+            },
+            "shared_contact_ring": {
+              "fn": 8,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.7714,
+              "recall_ci95": [
+                0.6098,
+                0.8793
+              ],
+              "tp": 27,
+              "true_cases": 35
+            },
+            "underage": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "recall_ci95": [
+                0.8897,
+                1.0
+              ],
+              "tp": 31,
+              "true_cases": 31
+            }
+          }
+        }
+      },
+      "true_issue_counts": {
+        "duplicate_identity": 106,
+        "expired_document": 47,
+        "face_mismatch": 50,
+        "low_quality_document": 57,
+        "mrz_invalid": 39,
+        "pep_match": 28,
+        "sanctions_match": 18,
+        "shared_contact_ring": 35,
+        "underage": 31
+      }
+    }
+  }
+}
