@@ -1,4 +1,7 @@
 {
-  "functions": { "api/index.py": { "maxDuration": 30, "includeFiles": "reports/**" } },
-  "rewrites": [ { "source": "/(.*)", "destination": "/api/index" } ]
+  "functions": { "api/index.py": { "maxDuration": 30, "includeFiles": "{reports/**,kycguard/**}" } },
+  "rewrites": [
+    { "source": "/", "destination": "/api/index?__path=/" },
+    { "source": "/(.*)", "destination": "/api/index?__path=/$1" }
+  ]
 }
