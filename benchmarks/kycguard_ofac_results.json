@@ -1,0 +1,82 @@
+{
+  "engine": "KYCGuard",
+  "engine_commit": "3f9bf7277738b1990c398e5095ff3b1d20b9984f",
+  "watchlist": {
+    "source": "U.S. Treasury OFAC SDN list",
+    "sdn_csv": "https://www.treasury.gov/ofac/downloads/sdn.csv",
+    "alt_csv": "https://www.treasury.gov/ofac/downloads/alt.csv",
+    "sdn_individuals_with_usable_dob": 7304,
+    "alias_names": 8118,
+    "list_entries_screened_against": 15422
+  },
+  "workers": 8,
+  "sampling": {
+    "seed": 20261219,
+    "per_group": 100,
+    "note": "seeded random sample of probes; full SDN individual list used as the watch list"
+  },
+  "clean_names_source": "U.S. SEC company tickers, https://www.sec.gov/files/company_tickers.json",
+  "config": {
+    "as_of": "2026-12-01",
+    "min_age": 18,
+    "name_match_threshold": 0.86,
+    "token_threshold": 0.8,
+    "face_min": 0.6,
+    "ocr_min": 0.6,
+    "ring_min_applicants": 4,
+    "review_minutes": 12.0
+  },
+  "config_digest": "8a0b9c866dda",
+  "groups": {
+    "A_exact_primary": {
+      "probes": 100,
+      "sanctions_hits": 100,
+      "hit_on_correct_sdn_entry": 100,
+      "recall": 1.0,
+      "recall_full_dob_entries": 1.0,
+      "recall_year_only_entries": 1.0,
+      "missed": 0
+    },
+    "B_alias": {
+      "probes": 100,
+      "sanctions_hits": 70,
+      "hit_on_correct_sdn_entry": 70,
+      "recall": 0.7,
+      "recall_full_dob_entries": 0.6941,
+      "recall_year_only_entries": 0.7333,
+      "missed": 30
+    },
+    "C_reordered": {
+      "probes": 100,
+      "sanctions_hits": 100,
+      "hit_on_correct_sdn_entry": 100,
+      "recall": 1.0,
+      "recall_full_dob_entries": 1.0,
+      "recall_year_only_entries": 1.0,
+      "missed": 0
+    },
+    "D_same_name_other_dob": {
+      "probes": 100,
+      "sanctions_hits": 0,
+      "false_positive_rate": 0.0,
+      "probes_with_cleared_near_match": 100
+    },
+    "E_clean_sec_company": {
+      "probes": 100,
+      "sanctions_hits": 0,
+      "false_positive_rate": 0.0,
+      "probes_with_cleared_near_match": 0
+    }
+  },
+  "overall": {
+    "listed_probes": 300,
+    "caught_on_correct_entry": 270,
+    "missed": 30,
+    "recall": 0.9,
+    "non_listed_probes": 200,
+    "false_positives": 0,
+    "false_positive_rate": 0.0,
+    "precision": 1.0
+  },
+  "runtime_seconds": 61.02
+}

@@ -134,3 +134,17 @@ scripts/    serve.py, run_pipeline.py
 tests/      43 tests (checks, audit tamper detection, agent validation, case rules, web security)
 reports/    results.json, results.md, holdout_lock.json
 ```
+
+## Real Public Data Benchmark
+
+KYCGuard's unchanged screening (match_list, default thresholds) was run against the real U.S. Treasury OFAC SDN list (https://www.treasury.gov/ofac/downloads/sdn.csv and aliases https://www.treasury.gov/ofac/downloads/alt.csv): 15,422 SDN individual names and aliases. 500 sampled applicants (seed 20261219, 100 per group).
+
+| Group | Result |
+|---|---|
+| Exact primary name + listed DOB | 100/100 caught |
+| Reordered primary name + listed DOB | 100/100 caught |
+| OFAC alias + listed DOB, that alias row held out of the list | 70/100 caught |
+| Listed name, DOB moved 7 years | 0/100 flagged (all cleared as near-matches) |
+| Real SEC company names (clean) | 0/100 flagged |
+
+Overall recall 270/300 (90.0%), false positives 0/200. Held-out aliases are the weak spot, since many OFAC aliases are different names or distant transliterations. Details: [benchmarks/REPORT.md](benchmarks/REPORT.md).
