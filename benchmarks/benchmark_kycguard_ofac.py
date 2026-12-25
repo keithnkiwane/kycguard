@@ -21,7 +21,14 @@ placeholder values, because neither public source has identity documents. They o
 checks from firing; the sanctions decision comes only from name + DOB.
 Engine thresholds are the repo defaults (Config()); nothing is tuned.
 
-  python kycguard/benchmark_kycguard_ofac.py
+Run from the repository root (after the download and prepare steps):
+  bash benchmarks/download_data.sh
+  python benchmarks/prepare_ofac.py
+  python benchmarks/benchmark_kycguard_ofac.py
+
+A run writes generated files to benchmarks/results/ (gitignored):
+  kycguard_ofac_results.json, kycguard_ofac_probes.csv
+The committed summary used by REPORT.md is benchmarks/kycguard_ofac_results.json.
 """
 import json
 import os
@@ -35,7 +42,7 @@ from pathlib import Path
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE  # data/ and results/ live next to this script
+ROOT = HERE  # data/ and generated results/ live next to this script
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 from kycguard import mrz  # noqa: E402
@@ -143,7 +150,7 @@ def main():
     with Pool(workers, initializer=_init, initargs=(entries, cfg)) as pool:
         rows = pool.map(_screen, jobs, chunksize=4)
     res = pd.DataFrame(rows)
-    out = HERE / "results"
+    out = HERE / "results"  # generated; gitignored. Committed summary: HERE / "kycguard_ofac_results.json"
     out.mkdir(exist_ok=True)
     res.to_csv(out / "kycguard_ofac_probes.csv", index=False)
 

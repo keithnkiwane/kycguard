@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Downloads the public datasets used by the GuardSuite public-data benchmarks into ./data.
+# Run from the repository root: bash benchmarks/download_data.sh
+# Downloads the public datasets used by the public-data benchmarks into benchmarks/data/.
 # Raw data is not committed to git.
 set -euo pipefail
 cd "$(dirname "$0")" && mkdir -p data && cd data

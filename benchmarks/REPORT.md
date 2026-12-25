@@ -19,15 +19,19 @@ Individuals without a DOB, or with "circa"/range DOBs, are skipped because KYCGu
 
 ## Command
 
+Run from the repository root:
+
 ```bash
-bash download_data.sh
-python kycguard/prepare_ofac.py
-python kycguard/benchmark_kycguard_ofac.py
+bash benchmarks/download_data.sh
+python benchmarks/prepare_ofac.py
+python benchmarks/benchmark_kycguard_ofac.py
 ```
+
+`benchmarks/download_data.sh` writes raw downloads to `benchmarks/data/` (gitignored). `benchmarks/prepare_ofac.py` writes the prepared watch list to `benchmarks/data/ofac_sdn_individuals.csv` (gitignored). A fresh benchmark run writes generated files to `benchmarks/results/` (gitignored): `kycguard_ofac_results.json` and `kycguard_ofac_probes.csv`. The committed summary used for this report is `benchmarks/kycguard_ofac_results.json`.
 
 500 applicants: a seeded random sample (seed 20261219) of 100 per group. Every applicant is screened against the full list of 15,422 names.
 
-## Results (from `results/kycguard_ofac_results.json`)
+## Results (from `benchmarks/kycguard_ofac_results.json`)
 
 | Group | Applicants | Sanctions hits on the correct SDN entry | Rate |
 |---|---|---|---|

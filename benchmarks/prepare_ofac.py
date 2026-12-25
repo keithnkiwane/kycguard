@@ -2,7 +2,12 @@
 
 Only SDN *individuals* with a usable date of birth are used, because KYCGuard never treats a name
 match alone as a hit: the date of birth (or birth year) must agree too.
-Output: data/ofac_sdn_individuals.csv (one row per name: primary name or alias)."""
+
+Run from the repository root (after bash benchmarks/download_data.sh):
+  python benchmarks/prepare_ofac.py
+
+Reads benchmarks/data/sdn.csv and benchmarks/data/alt.csv (gitignored downloads).
+Output: benchmarks/data/ofac_sdn_individuals.csv (gitignored; one row per name: primary name or alias)."""
 import csv
 import re
 import sys
